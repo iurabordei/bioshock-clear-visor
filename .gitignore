@@ -7,3 +7,4 @@ dist/dxgi.dll
 dist/ReShade.ini
 *.log
 *.addon32
+release/
