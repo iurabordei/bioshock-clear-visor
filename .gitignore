@@ -1,0 +1,9 @@
+build/
+reshade-sdk/
+reshade-src/
+logs/
+tools/
+dist/dxgi.dll
+dist/ReShade.ini
+*.log
+*.addon32
