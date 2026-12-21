@@ -1,8 +1,9 @@
 // BS1LE_ClearVisor.addon32 (Clear Visor) - ReShade add-on (no effects) that skips only the draw calls of the Big Daddy helmet
-// overlay in BioShock Legacy Edition, identified by pixel shader hash + draw signature (not the whole shader).
+// overlay in BioShock, identified by pixel shader hash + draw signature (not the whole shader).
+// Works with BioShock Legacy Edition (DirectX 11) and the original BioShock 2007 (DirectX 9): only the .ini rules differ.
 // Keys (polled on present):
 //   F7  toggle saved rules on/off
-//   End dump the draws of the next frames (DumpMs, default 0 = one frame) to BS1LE_ClearVisor.log
+//   End dump the draws of the next DumpMs milliseconds (after DumpDelayMs) to BS1LE_ClearVisor.log
 //   PageDown/PageUp  hunt: test-skip next/previous signature from the last dump (only signatures using HelmetPS when HuntHelmetOnly=1)
 //   F11 save the test-skipped signature as a rule
 #define WIN32_LEAN_AND_MEAN
@@ -157,7 +158,7 @@ BOOL APIENTRY DllMain(HMODULE mod, DWORD reason, LPVOID) {
     char dir[MAX_PATH]; GetModuleFileNameA(mod, dir, MAX_PATH); char* p = strrchr(dir, '\\'); if (p) *p = 0;
     sprintf(g_ini, "%s\\BS1LE_ClearVisor.ini", dir); sprintf(g_logPath, "%s\\BS1LE_ClearVisor.log", dir);
     g_log = fopen(g_logPath, "w");
-    Log("BS1LE_ClearVisor ReShade add-on 1.0.0 loaded");
+    Log("BS1LE_ClearVisor ReShade add-on 1.1.0 loaded");
     LoadRules();
     reshade::register_event<reshade::addon_event::init_pipeline>(on_init_pipeline);
     reshade::register_event<reshade::addon_event::destroy_pipeline>(on_destroy_pipeline);
